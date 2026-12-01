@@ -30,5 +30,10 @@ https://www.jcna.or.jp/ （WordPress）を 2026-11-05 時点で取得し、GitHu
 - ログイン、会員登録、パスワード回復、投稿フォームなど、WordPress のサーバー処理が必要な機能は動きません
 - お問い合わせフォーム（`/contact/`、`/cn/`、`/lecture/`）は Google フォームの埋め込みなので、静的サイトでもそのまま送信できます
 - サイト内検索は動きません
-- 外部サービス（Google Analytics、YouTube 埋め込み、CDN スクリプトなど）は元のURLのまま読み込みます
+- 外部サービス（Google Analytics、Elfsight カレンダーなど）は元のURLのまま読み込みます
 - 元サイトの CSS には、存在しないフォントファイル（`css/fonts/` 以下など、元サーバーでも 404）を指す `@font-face` がありました。表示を遅らせるだけなので削除しています
+
+## セキュリティのための調整
+
+- 元サイトが jsDelivr から読み込んでいた smooth-scroll（v15.0.0）と viewport-extra（v2.0.1）は、`wp-content/themes/jcna/js/` に同梱して自前で配信しています（CDN 側の改ざんの影響を受けないため）。npm の公開版とバイト単位で同じであることを確認済みです。更新するときは、同じ場所のファイルを差し替えてください。
+- WordPress 初期のサンプルページ（`sample-page/`）は、テスト環境の管理画面へのリンクを含んでいたため削除しました。
